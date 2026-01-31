@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create:*)",
+      "Bash(npx create-vite@6:*)",
+      "Bash(npm install:*)",
+      "Bash(node --version:*)",
+      "Bash(npm --version:*)",
+      "Bash(echo:*)",
+      "mcp__219d7b17-bf36-4657-b0aa-ce44f6b87052__getTransitionsForJiraIssue",
+      "mcp__219d7b17-bf36-4657-b0aa-ce44f6b87052__transitionJiraIssue",
+      "Bash(npm run build:*)",
+      "mcp__219d7b17-bf36-4657-b0aa-ce44f6b87052__addCommentToJiraIssue",
+      "Bash(node -e:*)",
+      "Bash(npx tsc:*)",
+      "Bash(tree:*)",
+      "Bash(python3:*)",
+      "mcp__219d7b17-bf36-4657-b0aa-ce44f6b87052__searchConfluenceUsingCql",
+      "mcp__219d7b17-bf36-4657-b0aa-ce44f6b87052__getConfluenceSpaces",
+      "mcp__219d7b17-bf36-4657-b0aa-ce44f6b87052__getConfluencePage",
+      "mcp__219d7b17-bf36-4657-b0aa-ce44f6b87052__getConfluencePageDescendants",
+      "mcp__219d7b17-bf36-4657-b0aa-ce44f6b87052__updateConfluencePage",
+      "mcp__219d7b17-bf36-4657-b0aa-ce44f6b87052__createConfluencePage",
+      "Bash(npm ls:*)",
+      "Bash(grep:*)",
+      "Bash(xargs:*)",
+      "Bash(ls:*)",
+      "Bash(find:*)",
+      "Bash(npx vitest:*)",
+      "Bash(npx playwright install:*)",
+      "Bash(npm run test:e2e:*)",
+      "Bash(npm run test:run:*)",
+      "Bash(git -C /Users/christiangentry/Desktop/claude-test status)",
+      "Bash(gh auth status:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}
