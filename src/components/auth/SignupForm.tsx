@@ -65,10 +65,10 @@ export function SignupForm({ onSwitchToLogin }: SignupFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <h2 className="text-2xl font-bold text-gray-900">Create account</h2>
+      <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Create account</h2>
 
       {error && (
-        <div className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+        <div className="rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-900/20 dark:text-red-400">
           {error}
         </div>
       )}
@@ -105,7 +105,7 @@ export function SignupForm({ onSwitchToLogin }: SignupFormProps) {
         {loading ? "Creating account..." : "Sign up"}
       </Button>
 
-      <p className="text-center text-sm text-gray-600">
+      <p className="text-center text-sm text-gray-600 dark:text-gray-400">
         Already have an account?{" "}
         <button
           type="button"

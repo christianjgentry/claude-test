@@ -1,5 +1,7 @@
+import { useEffect } from "react";
 import { Toaster } from "react-hot-toast";
 import { useAuthStore } from "./stores/authStore";
+import { useThemeStore } from "./stores/themeStore";
 import { AuthPage } from "./components/auth/AuthPage";
 import { MainLayout } from "./components/layout/MainLayout";
 import { BoardView } from "./components/board/BoardView";
@@ -17,6 +19,11 @@ function AuthenticatedApp() {
 
 export default function App() {
   const currentUserId = useAuthStore((s) => s.currentUserId);
+  const darkMode = useThemeStore((s) => s.darkMode);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", darkMode);
+  }, [darkMode]);
 
   return (
     <>

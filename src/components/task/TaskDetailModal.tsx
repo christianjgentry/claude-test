@@ -79,20 +79,20 @@ export function TaskDetailModal() {
                 (e.target as HTMLInputElement).blur();
               }
             }}
-            className="w-full border-0 bg-transparent text-lg font-semibold text-gray-900 outline-none focus:ring-0 placeholder:text-gray-400"
+            className="w-full border-0 bg-transparent text-lg font-semibold text-gray-900 outline-none focus:ring-0 placeholder:text-gray-400 dark:text-white dark:placeholder:text-gray-500"
             placeholder="Task title"
           />
 
           {/* Description */}
           <div>
-            <label className="mb-1 block text-sm font-medium text-gray-700">
+            <label className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-200">
               Description
             </label>
             <textarea
               defaultValue={task.description}
               onBlur={(e) => handleDescriptionChange(e.target.value)}
               rows={3}
-              className="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm shadow-sm placeholder:text-gray-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              className="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm shadow-sm placeholder:text-gray-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-500"
               placeholder="Add a description..."
             />
           </div>
@@ -106,7 +106,7 @@ export function TaskDetailModal() {
 
           {/* Labels */}
           <div>
-            <label className="mb-1 block text-sm font-medium text-gray-700">
+            <label className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-200">
               Labels
             </label>
             {task.labels.length > 0 && (
@@ -131,7 +131,7 @@ export function TaskDetailModal() {
                     if (e.key === "Enter") handleAddLabel();
                   }}
                   placeholder="Label name"
-                  className="block w-full rounded-lg border border-gray-300 px-3 py-1.5 text-sm shadow-sm placeholder:text-gray-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                  className="block w-full rounded-lg border border-gray-300 px-3 py-1.5 text-sm shadow-sm placeholder:text-gray-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-500"
                 />
               </div>
               <div className="flex gap-1">
@@ -144,7 +144,7 @@ export function TaskDetailModal() {
                     style={{
                       backgroundColor: c.value,
                       borderColor:
-                        selectedColor === c.value ? "#1f2937" : "transparent",
+                        selectedColor === c.value ? "#9ca3af" : "transparent",
                     }}
                     title={c.name}
                   />
@@ -157,7 +157,7 @@ export function TaskDetailModal() {
           </div>
 
           {/* Delete */}
-          <div className="border-t border-gray-200 pt-4">
+          <div className="border-t border-gray-200 pt-4 dark:border-gray-700">
             <Button
               variant="ghost"
               size="sm"
