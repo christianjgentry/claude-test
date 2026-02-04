@@ -37,7 +37,7 @@ export const TaskCard = memo(function TaskCard({ task }: TaskCardProps) {
       {...attributes}
       {...listeners}
       onClick={() => openTaskDetail(task.id)}
-      className="cursor-grab rounded-lg border border-gray-200 bg-white px-3 py-2 shadow-sm transition-shadow hover:shadow-md"
+      className="cursor-grab rounded-lg border border-gray-200 bg-white px-3 py-2 shadow-sm transition-shadow hover:shadow-md dark:border-gray-700 dark:bg-gray-800"
     >
       {task.labels.length > 0 && (
         <div className="mb-1.5 flex flex-wrap gap-1">
@@ -46,7 +46,7 @@ export const TaskCard = memo(function TaskCard({ task }: TaskCardProps) {
           ))}
         </div>
       )}
-      <p className="break-words text-sm text-gray-800">{task.title}</p>
+      <p className="break-words text-sm text-gray-800 dark:text-gray-100">{task.title}</p>
       {task.dueDate && (
         <div
           className={`mt-1.5 flex items-center gap-1 text-xs ${

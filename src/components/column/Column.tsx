@@ -31,7 +31,7 @@ export const Column = memo(function Column({ column }: ColumnProps) {
       <div
         ref={setNodeRef}
         className={`flex flex-1 flex-col gap-2 overflow-y-auto rounded-lg p-2 transition-colors ${
-          isOver ? "bg-blue-50" : "bg-gray-100"
+          isOver ? "bg-blue-50 dark:bg-blue-900/30" : "bg-gray-100 dark:bg-gray-800"
         }`}
       >
         <SortableContext
@@ -44,7 +44,7 @@ export const Column = memo(function Column({ column }: ColumnProps) {
         </SortableContext>
 
         {tasks.length === 0 && (
-          <p className="py-4 text-center text-xs text-gray-400">
+          <p className="py-4 text-center text-xs text-gray-400 dark:text-gray-500">
             No tasks yet
           </p>
         )}
