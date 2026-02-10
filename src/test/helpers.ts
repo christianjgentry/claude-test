@@ -12,6 +12,7 @@ export function resetAllStores() {
   useAuthStore.setState({
     users: {},
     currentUserId: null,
+    isDevMode: false,
   });
   useBoardStore.setState({
     boards: {},
@@ -22,6 +23,7 @@ export function resetAllStores() {
     activeBoardId: null,
     sidebarOpen: true,
     taskDetailId: null,
+    viewMode: "kanban",
   });
 }
 

@@ -26,6 +26,9 @@ interface BoardState {
   // Drag & Drop
   moveTask: (taskId: string, sourceColumnId: string, destColumnId: string, newIndex: number) => void;
   reorderTask: (columnId: string, oldIndex: number, newIndex: number) => void;
+
+  // Cleanup
+  deleteAllUserData: (userId: string) => void;
 }
 
 const DEFAULT_COLUMNS = ["To Do", "In Progress", "Done"];
@@ -289,6 +292,41 @@ export const useBoardStore = create<BoardState>()(
               [columnId]: { ...col, taskIds },
             },
           };
+        });
+      },
+
+      deleteAllUserData: (userId) => {
+        const state = get();
+        const userBoardIds = Object.values(state.boards)
+          .filter((b) => b.userId === userId)
+          .map((b) => b.id);
+
+        const colIdsToRemove: string[] = [];
+        const taskIdsToRemove: string[] = [];
+
+        for (const boardId of userBoardIds) {
+          const board = state.boards[boardId];
+          if (!board) continue;
+          for (const colId of board.columnOrder) {
+            colIdsToRemove.push(colId);
+            const col = state.columns[colId];
+            if (col) {
+              taskIdsToRemove.push(...col.taskIds);
+            }
+          }
+        }
+
+        set((s) => {
+          const boards = { ...s.boards };
+          for (const id of userBoardIds) delete boards[id];
+
+          const columns = { ...s.columns };
+          for (const id of colIdsToRemove) delete columns[id];
+
+          const tasks = { ...s.tasks };
+          for (const id of taskIdsToRemove) delete tasks[id];
+
+          return { boards, columns, tasks };
         });
       },
     }),

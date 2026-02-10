@@ -3,6 +3,7 @@ import { DndContext, DragOverlay } from "@dnd-kit/core";
 import { useBoard } from "../../hooks/useBoard";
 import { useTaskDragAndDrop } from "../../hooks/useTaskDragAndDrop";
 import { AppHeader } from "../layout/AppHeader";
+import { DevModeBanner } from "../layout/DevModeBanner";
 import { EmptyBoardState } from "./EmptyBoardState";
 import { BoardSettings } from "./BoardSettings";
 import { Column } from "../column/Column";
@@ -25,6 +26,7 @@ export function BoardView() {
   if (!activeBoard) {
     return (
       <>
+        <DevModeBanner />
         <AppHeader />
         <EmptyBoardState />
       </>
@@ -33,6 +35,7 @@ export function BoardView() {
 
   return (
     <>
+      <DevModeBanner />
       <AppHeader onOpenSettings={() => setShowSettings(true)} />
 
       <DndContext
