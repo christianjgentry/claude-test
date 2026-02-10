@@ -19,6 +19,7 @@ function AuthenticatedApp() {
 
 export default function App() {
   const currentUserId = useAuthStore((s) => s.currentUserId);
+  const isDevMode = useAuthStore((s) => s.isDevMode);
   const darkMode = useThemeStore((s) => s.darkMode);
 
   useEffect(() => {
@@ -34,7 +35,7 @@ export default function App() {
           style: { fontSize: "14px" },
         }}
       />
-      {currentUserId ? <AuthenticatedApp /> : <AuthPage />}
+      {currentUserId || isDevMode ? <AuthenticatedApp /> : <AuthPage />}
     </>
   );
 }

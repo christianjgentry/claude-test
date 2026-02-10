@@ -105,6 +105,30 @@ describe("authStore", () => {
     });
   });
 
+  describe("dev mode", () => {
+    it("starts with isDevMode false", () => {
+      expect(useAuthStore.getState().isDevMode).toBe(false);
+    });
+
+    it("enterDevMode sets isDevMode to true", () => {
+      useAuthStore.getState().enterDevMode();
+      expect(useAuthStore.getState().isDevMode).toBe(true);
+    });
+
+    it("exitDevMode resets isDevMode to false", () => {
+      useAuthStore.setState({ isDevMode: true, currentUserId: "dev-user" });
+      useAuthStore.getState().exitDevMode();
+      expect(useAuthStore.getState().isDevMode).toBe(false);
+      expect(useAuthStore.getState().currentUserId).toBeNull();
+    });
+
+    it("logout clears isDevMode", () => {
+      useAuthStore.setState({ isDevMode: true });
+      useAuthStore.getState().logout();
+      expect(useAuthStore.getState().isDevMode).toBe(false);
+    });
+  });
+
   describe("currentUser computed", () => {
     it("returns correct user object", async () => {
       await useAuthStore
