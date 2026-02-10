@@ -1,9 +1,12 @@
 import { useState } from "react";
+import { useAuthStore } from "../../stores/authStore";
+import { Button } from "../ui/Button";
 import { LoginForm } from "./LoginForm";
 import { SignupForm } from "./SignupForm";
 
 export function AuthPage() {
   const [mode, setMode] = useState<"login" | "signup">("login");
+  const enterDevMode = useAuthStore((s) => s.enterDevMode);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4 dark:bg-gray-900">
@@ -20,6 +23,19 @@ export function AuthPage() {
         ) : (
           <SignupForm onSwitchToLogin={() => setMode("login")} />
         )}
+
+        <div className="mt-6 border-t border-gray-200 pt-6 dark:border-gray-700">
+          <p className="mb-3 text-center text-sm text-gray-500 dark:text-gray-400">
+            Just want to look around?
+          </p>
+          <Button
+            variant="ghost"
+            className="w-full"
+            onClick={enterDevMode}
+          >
+            Try Dev Mode
+          </Button>
+        </div>
       </div>
     </div>
   );
