@@ -3,11 +3,14 @@ import { persist } from "zustand/middleware";
 import type { User } from "../types";
 import { hashPassword } from "../utils/auth";
 import { generateId } from "../utils/id";
+import { useBoardStore } from "./boardStore";
+import { useUIStore } from "./uiStore";
 
 interface AuthState {
   users: Record<string, User>;
   currentUserId: string | null;
   currentUser: User | null;
+  isDevMode: boolean;
   signup: (
     email: string,
     displayName: string,
@@ -18,6 +21,8 @@ interface AuthState {
     password: string
   ) => Promise<{ success: boolean; error?: string }>;
   logout: () => void;
+  enterDevMode: () => void;
+  exitDevMode: () => void;
 }
 
 export const useAuthStore = create<AuthState>()(
@@ -25,6 +30,7 @@ export const useAuthStore = create<AuthState>()(
     (set, get) => ({
       users: {},
       currentUserId: null,
+      isDevMode: false,
       get currentUser() {
         const state = get();
         if (!state.currentUserId) return null;
@@ -76,7 +82,37 @@ export const useAuthStore = create<AuthState>()(
       },
 
       logout: () => {
-        set({ currentUserId: null });
+        set({ currentUserId: null, isDevMode: false });
+      },
+
+      enterDevMode: () => {
+        set({ isDevMode: true });
+      },
+
+      exitDevMode: () => {
+        const state = get();
+        const devUserId = state.currentUserId;
+
+        if (devUserId) {
+          // Delete all boards/columns/tasks owned by the dev user
+          useBoardStore.getState().deleteAllUserData(devUserId);
+
+          // Remove the dev user record
+          const users = { ...state.users };
+          delete users[devUserId];
+          set({ users });
+        }
+
+        set({
+          currentUserId: null,
+          isDevMode: false,
+        });
+
+        // Reset UI state
+        useUIStore.setState({
+          activeBoardId: null,
+          taskDetailId: null,
+        });
       },
     }),
     {
@@ -84,6 +120,7 @@ export const useAuthStore = create<AuthState>()(
       partialize: (state) => ({
         users: state.users,
         currentUserId: state.currentUserId,
+        isDevMode: state.isDevMode,
       }),
     }
   )

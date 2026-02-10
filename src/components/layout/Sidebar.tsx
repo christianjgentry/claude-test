@@ -16,6 +16,8 @@ export function Sidebar() {
     return s.users[s.currentUserId] ?? null;
   });
   const logout = useAuthStore((s) => s.logout);
+  const isDevMode = useAuthStore((s) => s.isDevMode);
+  const exitDevMode = useAuthStore((s) => s.exitDevMode);
   const createBoard = useBoardStore((s) => s.createBoard);
   const activeBoardId = useUIStore((s) => s.activeBoardId);
   const setActiveBoard = useUIStore((s) => s.setActiveBoard);
@@ -129,11 +131,11 @@ export function Sidebar() {
         <Button
           variant="ghost"
           size="sm"
-          onClick={logout}
+          onClick={isDevMode ? exitDevMode : logout}
           className="w-full justify-start gap-2 text-gray-400 hover:bg-gray-800 hover:text-white"
         >
           <LogOut className="h-4 w-4" />
-          Log out
+          {isDevMode ? "Exit Dev Mode" : "Log out"}
         </Button>
       </div>
     </aside>
